@@ -24,7 +24,7 @@ That's not a criticism. It's just what it is.
 
 But once you see it clearly, you can't unsee it. And I started asking what I was actually getting out of any of this. The answer wasn't enough to justify the hours.
 
-I've left. Instagram, X, LinkedIn — all of it. Not a "digital detox" with a planned return date. Just done.
+I've left. Instagram, X — all of it. Not a "digital detox" with a planned return date. Just done.
 
 What I have now is time I didn't know I was losing. I'll tell you in a few months whether that trades well.
 
