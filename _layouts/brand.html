@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.title %}{{ page.title }} — {% endif %}{{ site.title }}</title>
+  <meta name="description" content="{{ page.excerpt | default: site.description | strip_html | strip_newlines | truncate: 160 }}">
+  <link rel="stylesheet" href="{{ '/brand.css' | relative_url }}">
+  {% feed_meta %}
+  <script>(function(){var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;})();</script>
+</head>
+<body>
+<div class="wrap">
+  {% include brand-header.html %}
+  <main>
+    {% if page.layout == 'post' or page.date %}
+      <h1>{{ page.title }}</h1>
+      <p class="wiki-meta"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y-%m-%d" }}</time></p>
+    {% endif %}
+    {{ content }}
+  </main>
+  <footer class="site-footer">
+    <span>© {{ site.time | date: "%Y" }} Manikandan Swaminathan</span>
+    <a href="{{ '/feed.xml' | relative_url }}">rss</a>
+    <a href="https://github.com/ausmanki/ausmanki.github.io">source</a>
+  </footer>
+</div>
+<script>
+  document.getElementById('theme').addEventListener('click', function(){
+    var r=document.documentElement, dark=matchMedia('(prefers-color-scheme: dark)').matches;
+    var cur=r.dataset.theme||(dark?'dark':'light'), next=cur==='dark'?'light':'dark';
+    r.dataset.theme=next; localStorage.setItem('theme',next);
+  });
+</script>
+</body>
+</html>

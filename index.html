@@ -1,4 +1,101 @@
----
-layout: home
-author_profile: true
----
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Manikandan Swaminathan</title>
+  <meta name="description" content="Security analyst. Bug bounty. Learning in public.">
+  <link rel="stylesheet" href="/brand.css">
+  <link rel="alternate" type="application/rss+xml" href="/feed.xml">
+  <script>
+    // Apply saved theme before paint to avoid a flash. No framework, ~5 lines.
+    (function(){var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;})();
+  </script>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="site-header">
+    <a class="name" href="/">manikandan</a>
+    <nav aria-label="Sections">
+      <ul class="site-nav">
+        <li><a href="/" aria-current="page">site</a></li>
+        <li class="sep">/</li>
+        <li><a href="/cybersec-wiki/">wiki</a></li>
+        <li><button class="theme-toggle" id="theme" aria-label="Toggle dark mode" title="Toggle theme">◐</button></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="intro">
+      <h1>Manikandan Swaminathan</h1>
+      <p>Security analyst working on AI-assisted bug bounty. I keep a public log of the hunt — the findings, the rejections, and the gap I'm closing between a credentialed background and actual offensive skill.</p>
+      <p class="links">
+        <a href="https://github.com/ausmanki">github</a>
+        <a href="https://www.linkedin.com/in/manikandan-swaminathan-98189722">linkedin</a>
+        <a href="/cybersec-wiki/">research wiki</a>
+        <a href="/feed.xml">rss</a>
+      </p>
+    </section>
+
+    <h2 id="log">Log</h2>
+    <ul class="log">
+      <li>
+        <time datetime="2026-09-02">2026-09-02</time>
+        <div>
+          <a class="title" href="/2026/09/02/the-experiment-that-made-me-quit-social-media/">The experiment that made me quit social media</a>
+          <p class="gloss">I subscribed to ten Instagram accounts to see what was actually being sold. Then I quit every platform I was on.</p>
+        </div>
+      </li>
+      <li>
+        <time datetime="2026-08-04">2026-08-04</time>
+        <div>
+          <a class="title" href="/2026/08/04/how-hackers-actually-get-in/">How hackers actually get in</a>
+          <p class="gloss">The movie version is more exciting. The real version is more dangerous.</p>
+        </div>
+      </li>
+      <li>
+        <time datetime="2026-08-03">2026-08-03</time>
+        <div>
+          <a class="title" href="/2026/08/03/what-a-masters-in-infosec-doesnt-teach-you/">What a masters in infosec doesn't teach you</a>
+          <p class="gloss">I have the degree. I have the years. I still get informational.</p>
+        </div>
+      </li>
+      <li>
+        <time datetime="2026-08-03">2026-08-03</time>
+        <div>
+          <a class="title" href="/2026/08/03/what-790-pages-of-security-notes-actually-look-like/">What 790 pages of security notes actually look like</a>
+          <p class="gloss">The wiki is not a knowledge base. It's how I build the 20% AI can't give me.</p>
+        </div>
+      </li>
+      <li>
+        <time datetime="2026-08-03">2026-08-03</time>
+        <div>
+          <a class="title" href="/2026/08/03/security-advice-that-is-outdated-but-wont-die/">Security advice that's outdated but won't die</a>
+          <p class="gloss">I was taught these rules too. Some of them are making you less safe.</p>
+        </div>
+      </li>
+    </ul>
+    <p class="more"><a href="/posts/">all posts</a></p>
+
+    <h2 id="wiki">Wiki</h2>
+    <p>The <a href="/cybersec-wiki/">cybersec research wiki</a> is 868 pages of CVE triage, threat-actor tracking, MITRE-mapped techniques and defensive playbooks. Start with <a href="/cybersec-wiki/start-here">start here</a> or the <a href="/cybersec-wiki/synthesis/priority-queue">priority queue</a>.</p>
+  </main>
+
+  <footer class="site-footer">
+    <span>© 2026 Manikandan Swaminathan</span>
+    <a href="/feed.xml">rss</a>
+    <a href="https://github.com/ausmanki/ausmanki.github.io">source</a>
+  </footer>
+
+</div>
+<script>
+  document.getElementById('theme').addEventListener('click', function(){
+    var r=document.documentElement, dark=matchMedia('(prefers-color-scheme: dark)').matches;
+    var cur=r.dataset.theme||(dark?'dark':'light'), next=cur==='dark'?'light':'dark';
+    r.dataset.theme=next; localStorage.setItem('theme',next);
+  });
+</script>
+</body>
+</html>

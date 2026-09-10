@@ -1,0 +1,202 @@
+/* brand.css — shared identity for ausmanki.github.io and /cybersec-wiki/
+   One file, no build step. Load it from both properties. */
+
+/* ---------- tokens ---------- */
+:root {
+  --bg:      #F7F7F5;
+  --fg:      #1F2328;
+  --muted:   #6A6F76;
+  --rule:    #E2E3E0;
+  --accent:  #2B5D8C;
+  --code-bg: #EEEFEC;
+  --warn:    #9A4A2C;
+
+  --serif: "Charter", "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  --mono:  ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, "DejaVu Sans Mono", monospace;
+
+  --measure: 66ch;
+  --gutter: 1.25rem;
+  --step-0: 1.0625rem;   /* 17px body */
+  --step-1: 1.25rem;
+  --step-2: 1.5625rem;
+  --step-3: 1.953rem;
+
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg:      #191B1E;
+    --fg:      #DDDED9;
+    --muted:   #8B9097;
+    --rule:    #2D3035;
+    --accent:  #8FB6DC;
+    --code-bg: #212428;
+    --warn:    #D58A6B;
+  }
+}
+:root[data-theme="dark"] {
+  --bg:      #191B1E;
+  --fg:      #DDDED9;
+  --muted:   #8B9097;
+  --rule:    #2D3035;
+  --accent:  #8FB6DC;
+  --code-bg: #212428;
+  --warn:    #D58A6B;
+}
+
+/* ---------- base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 400 var(--step-0)/1.6 var(--serif);
+  font-feature-settings: "kern", "liga", "onum";
+  text-rendering: optimizeLegibility;
+}
+.wrap {
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+a { color: var(--accent); text-decoration: none; }
+a:hover, a:focus-visible { text-decoration: underline; text-underline-offset: .15em; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+h1, h2, h3 { font-weight: 600; line-height: 1.2; letter-spacing: -0.01em; margin: 2.2em 0 .6em; }
+h1 { font-size: var(--step-3); margin-top: 1.6em; }
+h2 { font-size: var(--step-2); }
+h3 { font-size: var(--step-1); }
+p, ul, ol, blockquote, pre, table { margin: 0 0 1.1em; }
+ul, ol { padding-left: 1.4em; }
+hr { border: 0; border-top: 1px solid var(--rule); margin: 2.5rem 0; }
+
+code, kbd, samp { font-family: var(--mono); font-size: .88em; }
+:not(pre) > code { background: var(--code-bg); padding: .1em .35em; border-radius: 2px; }
+pre {
+  background: var(--code-bg);
+  padding: .9rem 1rem;
+  overflow-x: auto;
+  line-height: 1.45;
+  border-radius: 2px;
+}
+pre code { background: none; padding: 0; font-size: .85rem; }
+
+blockquote {
+  margin-left: 0;
+  padding-left: 1rem;
+  border-left: 2px solid var(--rule);
+  color: var(--muted);
+}
+
+table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+th, td { text-align: left; padding: .45rem .6rem .45rem 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { font-weight: 600; }
+
+.muted { color: var(--muted); }
+.mono  { font-family: var(--mono); font-size: .85rem; }
+
+/* ---------- header: the shared brand device ---------- */
+.site-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.4rem 0 1rem;
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--mono);
+  font-size: .85rem;
+}
+.site-header .name { color: var(--fg); font-weight: 600; }
+.site-header .name:hover { text-decoration: none; color: var(--accent); }
+.site-nav { display: flex; gap: 1.25rem; align-items: baseline; margin: 0; padding: 0; list-style: none; }
+.site-nav a { color: var(--muted); padding-bottom: .15rem; border-bottom: 1px solid transparent; }
+.site-nav a:hover { color: var(--fg); text-decoration: none; }
+.site-nav a[aria-current="page"],
+.site-nav a[aria-current="true"] { color: var(--fg); border-bottom-color: var(--fg); }
+.site-nav .sep { color: var(--rule); user-select: none; }
+.theme-toggle {
+  background: none; border: 0; padding: 0; margin-left: .25rem;
+  color: var(--muted); font: inherit; cursor: pointer;
+}
+.theme-toggle:hover { color: var(--fg); }
+
+/* ---------- footer ---------- */
+.site-footer {
+  margin-top: 4rem;
+  padding: 1.25rem 0 3rem;
+  border-top: 1px solid var(--rule);
+  font-family: var(--mono);
+  font-size: .8rem;
+  color: var(--muted);
+  display: flex; flex-wrap: wrap; gap: 1rem 1.5rem;
+}
+.site-footer a { color: var(--muted); }
+.site-footer a:hover { color: var(--fg); }
+
+/* ---------- homepage: intro + log ---------- */
+.intro { margin: 2.5rem 0 3rem; }
+.intro h1 { margin: 0 0 .5rem; }
+.intro p { max-width: 52ch; }
+.intro .links { font-family: var(--mono); font-size: .85rem; }
+.intro .links a + a { margin-left: 1.25rem; }
+
+.log { list-style: none; padding: 0; margin: 0 0 2rem; }
+.log li {
+  display: grid;
+  grid-template-columns: 7.5rem 1fr;
+  gap: 0 1rem;
+  padding: .75rem 0;
+  border-top: 1px solid var(--rule);
+}
+.log li:last-child { border-bottom: 1px solid var(--rule); }
+.log time { font-family: var(--mono); font-size: .8rem; color: var(--muted); padding-top: .25rem; }
+.log .title { color: var(--fg); font-weight: 600; }
+.log .title:hover { color: var(--accent); }
+.log .gloss { margin: .15rem 0 0; color: var(--muted); font-size: .95rem; }
+.log .more { font-family: var(--mono); font-size: .85rem; }
+
+@media (max-width: 560px) {
+  .log li { grid-template-columns: 1fr; }
+  .log time { padding-top: 0; }
+  .site-header { flex-direction: column; gap: .5rem; }
+}
+
+/* ---------- wiki: index + page ---------- */
+.wiki-meta { font-family: var(--mono); font-size: .8rem; color: var(--muted); margin: -.25rem 0 1.5rem; }
+
+.alert {
+  border-left: 2px solid var(--warn);
+  padding: .1rem 0 .1rem 1rem;
+  margin: 1.5rem 0 2rem;
+}
+.alert h2 { margin: 0 0 .5rem; font-size: var(--step-1); color: var(--warn); }
+.alert ul { list-style: none; padding: 0; margin: 0; font-size: .95rem; }
+.alert li { padding: .3rem 0; }
+.alert li a { font-family: var(--mono); font-size: .85rem; }
+
+.index { columns: 2; column-gap: 2.5rem; }
+.index section { break-inside: avoid; margin-bottom: 1.5rem; }
+.index h3 { margin: 0 0 .25rem; }
+.index p { margin: 0; color: var(--muted); font-size: .95rem; }
+@media (max-width: 560px) { .index { columns: 1; } }
+
+.cve-table td:first-child, .cve-table th:first-child { font-family: var(--mono); font-size: .82rem; white-space: nowrap; }
+
+.toc { font-size: .9rem; color: var(--muted); margin: 0 0 2rem; }
+.toc ol { margin: 0; padding-left: 1.2em; }
+
+/* ---------- motion ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  a, .theme-toggle { transition: color .12s ease, border-color .12s ease; }
+}
+
+/* ---------- print ---------- */
+@media print {
+  .site-header, .site-footer, .theme-toggle { display: none; }
+  body { font-size: 11pt; }
+  a { color: inherit; }
+}
