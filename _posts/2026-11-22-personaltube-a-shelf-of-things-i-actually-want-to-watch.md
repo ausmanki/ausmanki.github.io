@@ -46,6 +46,8 @@ The catalog also stays available when my Mac is off. The Mac does the gathering 
 
 I used Codex to build a static site hosted on my Synology NAS. A Python job on my Mac handles the catalog updates, with Ollama doing the screening.
 
+The model I use is **Qwen 2.5 7B (`qwen2.5:7b`)**, running locally on my Mac through Ollama. The AI screening makes no cloud AI API calls: my topic profile and the candidate information are evaluated locally. The job still uses the YouTube Data API to gather candidates; that’s separate from the local AI screening.
+
 The basic flow is:
 
 ```text
