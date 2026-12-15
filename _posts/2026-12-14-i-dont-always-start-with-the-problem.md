@@ -6,18 +6,14 @@ tags: [personaltube, wiki, thinking]
 excerpt: "I can’t always say where an idea began. I know which moment made me want to build."
 ---
 
-I was sitting in my room watching YouTube when I came across HackerTube. I opened it, liked the concept, and went looking for what Andrej Karpathy had written about it. Somewhere in the middle of reading, I had a thought I didn’t even say out loud: *Why couldn’t I build something like this for myself?*
+I was sitting in my room watching YouTube when I came across HackerTube. I opened it, liked the idea, and read what Andrej Karpathy had written about it. Somewhere in the middle of reading, I thought, *Why can’t I do something like this for myself?* I didn’t say it out loud or anything. I just said it to myself in my head. That’s how I got to PersonalTube.
 
-That became PersonalTube. But the interesting part, at least to me, is what happened before I built anything. I wasn’t sitting there with a list of requirements. I was watching a video. Then somebody else’s idea made me look differently at something I did all the time.
+I do this a lot with Andrej’s ideas. I see something he’s built or written and think about where it would fit for me. The Wiki happened that way too. I read his gist about accumulated knowledge and liked it. I wasn’t looking to build a wiki. I just started thinking about how I read security news.
 
-My cybersecurity Wiki came about in much the same way. I read Andrej’s gist about accumulating knowledge in a wiki. I liked the idea, but I didn’t immediately know what I’d use it for. Then I thought about how I read security news.
+I’ll skim a long article and halfway through there’s one line that tells me what actually happened. I’ll think, *Okay, that’s the bit I need.* Then I go back later and I can’t find it. Sometimes I can’t even remember which article it was in.
 
-I’d skim a long article and halfway through find the sentence that explained what actually happened. The details I wanted were there, just mixed in with everything else. Sometimes I’d read straight past them. Sometimes I knew I’d seen something useful but couldn’t find it again. And the next time I read about the same subject, I was back to skimming another long page.
+So I thought, what if I used the wiki for that? I could keep the bit I kept losing and connect it to what I’d already read. I tried it, and it actually solved the problem. I didn’t have to start at the top of another long article every time.
 
-That was the click. What if I could pull out the part I kept losing, keep it somewhere I could find it, and connect it to what I’d already read? I didn’t need another place to save links. I needed the next article to leave me with something I could still use after I closed the tab.
+My first instinct is to try to solve everything at once. Sometimes the ideas line up. Sometimes they get tangled. It’s a mixed bag. I usually say it out loud or step away for a bit. With PersonalTube I was just sitting there and it clicked. When something clicks like that, I hang on to it and start building.
 
-I borrow a lot of inspiration from Andrej. What makes the result mine is the use I find for it. I wasn’t trying to build a better HackerTube or prove that everybody needs a wiki. I wanted to spend less time choosing what to watch and less time rereading things I’d already read. Those are small frustrations, but I kept running into them.
-
-I’d love to say that’s how I start every project. It isn’t. My first instinct is to try to solve everything at once. Sometimes two things line up because I’m thinking about them together. Sometimes I just get tangled. Saying it out loud helps. So does stepping away. Oddly enough, the PersonalTube thought came while I was sitting still, saying it to myself in my head. There isn’t one move that always works.
-
-And I can’t always say where an idea began. Was it the first time I lost the useful bit in an article? Was it when I read the gist? Or was it later, when I finally connected the two? I know which moment made me want to build. That doesn’t make it the beginning.
+Was the Wiki idea already there the first time I lost the useful bit in an article? Was it when I read the gist? Or was it later, when I finally put the two together? I know which moment made me want to build. That doesn’t make it the beginning.
