@@ -8,16 +8,16 @@ excerpt: "I was on a call with the team when someone asked me to help prioritize
 
 I was on a call with the team when someone asked me to help prioritize a vulnerability.
 
-I liked the question. Earlier in my career, I probably would’ve sent them the finding and said, “Here you go. Go fix this.” I’d done my part, or at least I thought I had. Now someone was asking me to do the bit I used to leave to the developer: tell me where this belongs next to everything else I’m trying to ship.
+When I started in security, my side of that conversation was more like, “Here you go. Fix these.” I thought giving them the list was the job. But this team already had the finding. They were asking me where to put it.
 
-Say the scanner gives you 50,000 findings. Congratulations. You now have 50,000 things to read and exactly the same question you had before: what do I fix first?
+Say the scanner gives you 50,000 findings. Okay. Which one are you asking the developer to pick up first?
 
-When I started in security, I heard a lot about the mistakes developers make. Ask a developer and you’ll hear a different version: security shows up late and blocks the release. I can see why they’d say that. If I turn up with a red label and no explanation of how it applies to their code, I’m asking them to stop what they’re doing and finish my analysis for me.
+This is where I’d push back a little. In security we’re taught to look for what the developer got wrong. Go ask the developer and they’ll tell you security is blocking the release. And if I show up with a red label and can’t explain why it matters to the code they’re shipping, what am I expecting them to do with it?
 
-So when the team asks me to prioritize something now, I start with whether the finding is real in the build they’re shipping. Is it a false positive, or is the issue there and just harder to trigger than the report suggests? Those are different answers. Then I want to understand the root cause. If the developer fixes what I’ve pointed at, will that actually fix the problem?
+First I want to know if the scanner got it right. Then I want to know what actually causes the issue. Is it something that can happen in normal use, or do three things have to line up first?
 
-Exploitability is where I spend more time than I used to. Some issues can happen under ordinary conditions. Others need three things to be true at once. If I can only account for two, I don’t want to call it impossible. I also don’t want to give it the same priority as the one we know can happen. Sometimes my most useful answer is, “Before I ask you to change anything, there’s one thing I need to check.”
+Say I’ve checked two of those three things. I don’t want to tell the developer it’s a false positive just because I haven’t checked the third. I also don’t want to put it ahead of something we already know can happen. Sometimes that’s my whole answer: “I don’t know yet. There’s one more thing I need to check.”
 
-And sometimes the evidence is clear enough to say, “Fix this one first. Here’s why.” The release isn’t mine to hold. But that recommendation is mine, and I should be able to explain it without pointing at the scanner’s score.
+And when I do know, I can say, “I’d fix this one first. Here’s why.”
 
-The tug-of-war between security and shipping hasn’t gone away for me. I just don’t think pulling harder on my end helps much. I’d rather sit with the developer long enough that neither of us has to guess why this one goes first.
+I can suggest. I can’t enforce. Those are two different things. I don’t decide whether the release goes out. But if I’m asking a developer to fix something before it does, I should be able to tell them why without sending them back to the scanner.
