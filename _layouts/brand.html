@@ -18,6 +18,36 @@
       <p class="wiki-meta"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y-%m-%d" }}</time></p>
     {% endif %}
     {{ content }}
+
+    {% if page.date and page.related != false %}
+      {% assign related_count = 0 %}
+      {% capture related_links %}
+        {% for candidate in site.posts %}
+          {% if candidate.url != page.url %}
+            {% assign related_match = false %}
+            {% for tag in page.tags %}
+              {% if candidate.tags contains tag %}{% assign related_match = true %}{% break %}{% endif %}
+            {% endfor %}
+            {% unless related_match %}
+              {% for category in page.categories %}
+                {% if candidate.categories contains category %}{% assign related_match = true %}{% break %}{% endif %}
+              {% endfor %}
+            {% endunless %}
+            {% if related_match %}
+              <li><a href="{{ candidate.url | relative_url }}">{{ candidate.title | escape }}</a></li>
+              {% assign related_count = related_count | plus: 1 %}
+              {% if related_count >= 3 %}{% break %}{% endif %}
+            {% endif %}
+          {% endif %}
+        {% endfor %}
+      {% endcapture %}
+      {% if related_count > 0 %}
+        <section aria-labelledby="related-reading">
+          <h2 id="related-reading">Related reading</h2>
+          <ul>{{ related_links }}</ul>
+        </section>
+      {% endif %}
+    {% endif %}
   </main>
   <footer class="site-footer">
     <span>© {{ site.time | date: "%Y" }} Manikandan Swaminathan</span>
