@@ -1,3 +1,6 @@
+---
+layout: null
+---
 <!doctype html>
 <html lang="en">
 <head>
@@ -41,48 +44,15 @@
 
     <h2 id="log">Log</h2>
     <ul class="log">
+      {% for post in site.posts limit:6 %}
       <li>
-        <time datetime="2026-11-22">2026-11-22</time>
+        <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%Y-%m-%d" }}</time>
         <div>
-          <a class="title" href="/2026/11/22/what-made-me-build-personaltube/">What Made Me Build PersonalTube</a>
-          <p class="gloss">I choose what to start. When it’s over, the session ends.</p>
+          <a class="title" href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
+          {% if post.excerpt %}<p class="gloss">{{ post.excerpt | strip_html | strip | truncate: 160 | escape }}</p>{% endif %}
         </div>
       </li>
-      <li>
-        <time datetime="2026-09-02">2026-09-02</time>
-        <div>
-          <a class="title" href="/2026/09/02/the-experiment-that-made-me-quit-social-media/">The experiment that made me quit social media</a>
-          <p class="gloss">I subscribed to ten Instagram accounts to see what was actually being sold. Then I quit every platform I was on.</p>
-        </div>
-      </li>
-      <li>
-        <time datetime="2026-08-04">2026-08-04</time>
-        <div>
-          <a class="title" href="/2026/08/04/how-hackers-actually-get-in/">How hackers actually get in</a>
-          <p class="gloss">The movie version is more exciting. The real version is more dangerous.</p>
-        </div>
-      </li>
-      <li>
-        <time datetime="2026-08-03">2026-08-03</time>
-        <div>
-          <a class="title" href="/2026/08/03/what-a-masters-in-infosec-doesnt-teach-you/">What a masters in infosec doesn't teach you</a>
-          <p class="gloss">I have the degree. I have the years. I still get informational.</p>
-        </div>
-      </li>
-      <li>
-        <time datetime="2026-08-03">2026-08-03</time>
-        <div>
-          <a class="title" href="/2026/08/03/what-790-pages-of-security-notes-actually-look-like/">What 790 pages of security notes actually look like</a>
-          <p class="gloss">The wiki is not a knowledge base. It's how I build the 20% AI can't give me.</p>
-        </div>
-      </li>
-      <li>
-        <time datetime="2026-08-03">2026-08-03</time>
-        <div>
-          <a class="title" href="/2026/08/03/security-advice-that-is-outdated-but-wont-die/">Security advice that's outdated but won't die</a>
-          <p class="gloss">I was taught these rules too. Some of them are making you less safe.</p>
-        </div>
-      </li>
+      {% endfor %}
     </ul>
     <p class="more"><a href="/posts/">all posts</a></p>
 
